@@ -1,0 +1,4 @@
+maximum_supplemental_holders,minimum_authority_Mt,status,lower_evidence
+4 or fewer,,infeasible within annual route model,four-country global MILP infeasible; subset inclusion for lower counts
+5,43.97312950000063,optimal,global integer optimum and dual bound equal
+6 or more,43.76888475000035,optimal,annual policy attains unrestricted analytic volume bound

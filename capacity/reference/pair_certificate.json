@@ -1,0 +1,12 @@
+{
+  "countries": [
+    "France",
+    "Netherlands"
+  ],
+  "phase_I_violation_Mt": 0.052267667241381516,
+  "certificate_rhs": -1.0000000000000036,
+  "maximum_stationarity_residual": 0.0,
+  "minimum_multiplier": 0.0,
+  "row_multipliers_nonzero": 145,
+  "bound_multipliers_nonzero": 198
+}

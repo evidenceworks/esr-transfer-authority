@@ -1,0 +1,9 @@
+{
+  "original_name": "IE_projections_2026.xlsx",
+  "original_sha256": "06318025dd9ab6889b3a4419454cecaec5079412deab4b9b2d4f424c2840ae18",
+  "archive_member": "New_evidence/IE_projections_2026.xlsx",
+  "included_derivative": "data/IE_selected_source_cells.csv",
+  "cells": 12,
+  "source_url": "https://www.epa.ie/publications/monitoring--assessment/climate-change/air-emissions/Irelands_2026_GHG_Emission_Projections_2025-2055_incLULUCF.xlsx",
+  "transformation": "The exact stored values for National Total Non-ETS, WEM and WAM, 2025\u20132030 were transcribed with their source sheet and row. Division by 1000 is performed in code."
+}

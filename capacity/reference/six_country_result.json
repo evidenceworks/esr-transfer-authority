@@ -1,0 +1,17 @@
+{
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "minimum_counterparties": 6.0,
+  "mip_dual_bound": 6.0,
+  "mip_gap": 0.0,
+  "max_constraint_violation": 8.526512829121202e-14,
+  "total_authority_Mt": 43.76888475000033,
+  "countries": [
+    "Croatia",
+    "Finland",
+    "France",
+    "Greece",
+    "Netherlands",
+    "Romania"
+  ]
+}

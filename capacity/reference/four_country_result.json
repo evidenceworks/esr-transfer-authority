@@ -1,0 +1,6 @@
+{
+  "maximum_option_countries": 4,
+  "status": 2,
+  "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "minimum_volume_Mt": null
+}
