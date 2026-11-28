@@ -6,7 +6,7 @@ How much transfer authority do EU member states need when annual compliance requ
 
 Select **Runtime → Run all**. Quick checks resource bounds and numerical certificates. Core solves the annual models and compares 212 outputs with the reference calculations. The notebook downloads `esr-transfer-results.zip`. The [results index](results.md) links the article, supplementary information and Data S1 to the numerical files.
 
-For a local run, use Python 3.12.
+For a local run, use Python 3.13.
 
 ```sh
 python -m pip install -r requirements.txt

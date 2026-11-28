@@ -1,5 +1,8 @@
 """Allowance data, historical discrepancy paths and dated purchase bounds."""
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from numerics import retention_weights
 import xml.etree.ElementTree as ET
 import numpy as np
 import pandas as pd
@@ -31,7 +34,7 @@ def annual_ets(names,f):
     return schedule
 
 def paths(e,r,d,lam=.4):
-    decay=lam**np.arange(5);out=[e.copy()]
+    decay=retention_weights(lam);out=[e.copy()]
     for form,shocks in [('prop',r[1:]),('abs',d[1:])]:
         for shock in shocks:
             p=e.copy();p[:,5:]+=shock[:,None]*decay[None,:]*(e[:,5:] if form=='prop' else 1.);out.append(p)

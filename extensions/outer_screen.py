@@ -1,7 +1,10 @@
 """Independent prefix and holder screen using only source tables, no annual model imports."""
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from numerics import retention_weights
 from itertools import combinations
-import sys,xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET
 import numpy as np,pandas as pd
 data=Path(sys.argv[1])/'data'
 out=Path(sys.argv[2]);out.mkdir(exist_ok=True,parents=True)
@@ -26,7 +29,7 @@ def paths(lam):
     for (v,y),df in errors.groupby(['vintage','year']):
      df=df.set_index('country').loc[names];old=df.emissions_mt_vintage.values-delta;obs=df.emissions_mt_2026.values+delta
      shock=(obs/old-1)[:,None]*(e[:,5:]+delta) if form=='prop' else (obs-old)[:,None]
-     scenarios.append((f'{form}_{v}_{y}',shock*lam**np.arange(5)))
+     scenarios.append((f'{form}_{v}_{y}',shock*retention_weights(lam)))
    for tag,shock in scenarios:
     allpaths.append(np.column_stack((e[:,:5]+h,e[:,5:]+delta+shock)));labels.append(f'{h}_{delta}_{tag}')
  return np.array(allpaths),labels

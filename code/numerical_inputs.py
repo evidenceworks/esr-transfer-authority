@@ -1,5 +1,8 @@
 """National source cells and historical discrepancy trajectories."""
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from numerics import retention_weights
 import xml.etree.ElementTree as ET
 import numpy as np
 import pandas as pd
@@ -26,7 +29,7 @@ def inputs():
 
 def scenario_paths(a,e,relative,absolute,lam,form='proportional'):
     z=np.repeat(e[None,:,:],len(relative),axis=0)
-    decay=lam**np.arange(5)
+    decay=retention_weights(lam)
     if form=='proportional':
         z[:,:,5:]+=relative[:,:,None]*e[None,:,5:]*decay[None,None,:]
     else:

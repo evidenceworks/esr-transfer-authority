@@ -1,5 +1,8 @@
 """Annual national settlement and observable-counterparty procurement experiments."""
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from numerics import ordered_dot
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
@@ -110,14 +113,14 @@ def annual(names, labels, a, physical, land, schedule, ceiling, budgets, common_
         assert factor.success, factor.message
         weights=factor.x
         residual=abs(G.T@weights).max()
-        assert residual<1e-7 and abs(h@weights+1)<1e-7 and weights.min()>=-1e-8
+        assert residual<1e-7 and abs(ordered_dot(h,weights)+1)<1e-7 and weights.min()>=-1e-8
         keep=np.flatnonzero(weights>0)
-        np.savez_compressed(proof_path,row=keep,multiplier=weights[keep],row_count=len(h),h_dot_w=h@weights,max_stationarity=residual)
-        return None,dict(status='infeasible in stated LP; checked Farkas certificate',farkas_rhs=h@weights,farkas_residual=residual)
+        np.savez_compressed(proof_path,row=keep,multiplier=weights[keep],row_count=len(h),h_dot_w=ordered_dot(h,weights),max_stationarity=residual)
+        return None,dict(status='infeasible in stated LP; checked Farkas certificate',farkas_rhs=ordered_dot(h,weights),farkas_residual=residual)
     opt=res.fun
     lo=np.array([v if v is not None else 0 for v,_ in bounds])
     hi=np.array([v if v is not None else 0 for _,v in bounds])
-    dual= np.dot(equal.rhs,res.eqlin.marginals)+np.dot(less.rhs,res.ineqlin.marginals)+lo@res.lower.marginals+hi@res.upper.marginals
+    dual= ordered_dot(equal.rhs,res.eqlin.marginals)+ordered_dot(less.rhs,res.ineqlin.marginals)+ordered_dot(lo,res.lower.marginals)+ordered_dot(hi,res.upper.marginals)
     assert abs(opt-dual)<1e-6
     if criterion=='H':
         # A secondary solve with the two separate capacities fixed to a primary optimum.
