@@ -2,7 +2,7 @@
 
 ## European Commission and EUR-Lex
 
-The numerical tables transcribed from the 2023–2026 climate-action staff working documents and the included EU legal material are attributed to the European Commission and the European Union. Reuse is subject to their applicable notices: https://commission.europa.eu/legal-notice_en and https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en. Commission-owned material generally follows CC BY 4.0 unless a specific notice provides otherwise. Consolidated legal texts assist documentation; the authentic instruments are the Official Journal texts. Exact decision numbers, table locators and dates appear in `SOURCE_NOTES.md`, the SI and `resources/source_provenance.csv`.
+The numerical tables transcribed from the 2023–2026 climate-action staff working documents and the included EU legal material are attributed to the European Commission and the European Union. Reuse is subject to their applicable notices: https://commission.europa.eu/legal-notice_en and https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en. Commission-owned material generally follows CC BY 4.0 unless a specific notice provides otherwise. Consolidated legal texts assist documentation; the authentic instruments are the Official Journal texts. Exact decision numbers, table locators and dates appear in `sources.md`, the SI and `resources/source_provenance.csv`.
 
 The source transcriptions preserve the publication's displayed precision. Statutory allocation quantities and notified cancellation totals retain individual tonnes. The model's derived quantities, scenario transformations and additional legal resource bounds are identified separately from the source observations.
 
@@ -12,7 +12,7 @@ The aggregate ESR CSV series are attributed to the European Environment Agency u
 
 ## National sources
 
-The Irish EPA extract contains twelve factual numerical cells used in this study. `data/IE_source_extraction.json` identifies the original workbook, its checksum, sheet names and rows. Croatian and Polish source tables supply only the reported milestone quantities and source locators required for the sensitivity analyses; interpolated intermediate values are labeled as assumptions. The Swedish annual report supplies the factual identification of two countries with which initial negotiations were reported; the source locator appears in `SOURCE_NOTES.md`.
+The Irish EPA extract contains twelve factual numerical cells used in this study. `data/IE_source_extraction.json` identifies the original workbook, its checksum, sheet names and rows. Croatian and Polish source tables supply only the reported milestone quantities and source locators required for the sensitivity analyses; interpolated intermediate values are labeled as assumptions. The Swedish annual report supplies the factual identification of two countries with which initial negotiations were reported; the source locator appears in `sources.md`.
 
 Third-party publications retain their own licenses.
 

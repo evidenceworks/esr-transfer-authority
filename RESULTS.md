@@ -13,11 +13,11 @@ Open `results_summary.json` in the downloaded archive for the principal estimate
 | Tables S11–S12 and Figure S1. National projection coverage and the Croatian timing gap | Coverage, Sensitivity | `baseline/country_coverage.csv`, `baseline/national_switch_results.csv`, `baseline/HR_WEM_box_vertices.csv` |
 | Tables S13–S14. Land debits, the German recombination and the chronological forecast test | | `adverse/land_retest.csv`, `adverse/germany_recombination.csv`, `adverse/time_ordered_forecast.csv` |
 
-The repository also contains the source evidence for the institutional sequence (Table 1 and Tables S1–S2) in `SOURCE_NOTES.md` and `resources/source_provenance.csv`. The preliminary land quantities in Table S13 appear in `data/land_source_check.csv`. `data/projection_discrepancies.csv` contains the observations behind Table S3 and the Discrepancies sheet. `capacity/reference/selected_authorities.csv` gives the country allocations in Figure 2, Table S7 and the Authority sheet. A new solve can allocate the same minimum volume differently among the same five holders. The Accounts sheet allows immediate use of the notified ETS ceiling. The annual model applies a dated availability schedule.
+The repository also contains the source evidence for the institutional sequence (Table 1 and Tables S1–S2) in `sources.md` and `resources/source_provenance.csv`. The preliminary land quantities in Table S13 appear in `data/land_source_check.csv`. `data/projection_discrepancies.csv` contains the observations behind Table S3 and the Discrepancies sheet. `capacity/reference/selected_authorities.csv` gives the country allocations in Figure 2, Table S7 and the Authority sheet. A new solve can allocate the same minimum volume differently among the same five holders. The Accounts sheet allows immediate use of the notified ETS ceiling. The annual model applies a dated availability schedule.
 
 ## Additional calculations
 
-Run the commands in the repository's `ADDITIONAL_CALCULATIONS.md` to obtain the files below. Each path starts in the parent of the repository when the documented output directories are used.
+Run the commands in the repository's `calculations.md` to obtain the files below. Each path starts in the parent of the repository when the documented output directories are used.
 
 | Question | Result files |
 |---|---|

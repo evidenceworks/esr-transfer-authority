@@ -11,7 +11,7 @@ Run from the repository root with the dependencies in `requirements.txt`. Use di
 | Relaxed banking limit | `python extensions/compare.py . ../banking bank 5 4` |
 | History-dependent second-window orders | `python extensions/history_orders.py . ../history-orders` |
 | Annual LP solutions and duals | `python extensions/lp_dual_certificate.py --root . --out ../duals --lambda-values .3 .41` |
-| Single-holder solution and mixed external resource calculation | `python extensions/decisive_extensions.py --root . --out ../external-and-france` |
+| Single-holder solution and mixed external resource calculation | `python extensions/holder_resources.py --root . --out ../external-and-france` |
 | Higher retention | `python extensions/independent_frontier.py --root . --out ../retention50 --lambda-value .5` |
 | Precision half-width 0.025 Mt | `python extensions/independent_frontier.py --root . --out ../half-precision --k 5 --precision .025` |
 | Central displayed precision | `python extensions/independent_frontier.py --root . --out ../central-precision --k 5 --precision 0` |

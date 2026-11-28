@@ -11,7 +11,7 @@ import subprocess
 import sys
 import zipfile
 from importlib import metadata
-from verify_scientific_files import verify
+from verify import verify
 
 ROOT = Path(__file__).resolve().parent
 
@@ -101,7 +101,7 @@ def main():
             members.append((path, path.relative_to(output / selected).as_posix()))
     if selected == "core":
         members.append((output / "quick/run_summary.json", "quick_summary.json"))
-        members.append((ROOT / "RESULTS.md", "RESULTS.md"))
+        members.append((ROOT / "results.md", "results.md"))
     count_exported = export_results(archive_path, members)
     print(f"Verified {count_exported} files in {archive_path.name}.", flush=True)
 

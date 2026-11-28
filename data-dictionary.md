@@ -8,7 +8,7 @@ Historical observations, preliminary 2025 estimates and conditional projections 
 
 ## Included CSV input fields
 
-Source definitions and table locators appear in `SOURCE_NOTES.md` and `resources/source_provenance.csv`.
+Source definitions and table locators appear in `sources.md` and `resources/source_provenance.csv`.
 
 - `data/EEA_ESR_2026.csv`: `Year`; `Year 2`; `Year 3`; `Transport`; `Buildings`; `Agriculture`; `Industry and other`; `Waste`; `Effort sharing emissions`; `Projections "with existing measures", EU-27`; `Projections "with additional measures", EU-27`; `Effort sharing targets`.
 - `data/IE_selected_source_cells.csv`: `scenario`; `year`; `value_kt`; `sheet`; `row`.

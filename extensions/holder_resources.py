@@ -15,7 +15,7 @@ def main():
  pd.DataFrame(rows).to_csv(a.out/'persistence_resources.csv',index=False)
  (a.out/'aggregate_zero.json').write_text(json.dumps(dict(persistence=root,margin_Mt=margin(root),interpretation='Resource upper envelope only; annual feasibility is not implied by a nonnegative terminal balance.'),indent=2))
  # A feasible single-holder LP plus a positive aggregate lower bound proves
- # minimum cardinality one at lambda=.30. This repairs a rejected loose-tolerance MIP.
+ # minimum cardinality one at lambda=.30.
  d=load_inputs(a.root,.3);m=assemble(d);c=np.zeros(m['nv']);c[m['idx']['U']]=1
  for i,name in enumerate(d['names']):
   if name!='France':m['hi'][m['idx']['U'][i]]=0

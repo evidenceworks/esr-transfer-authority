@@ -1,9 +1,8 @@
 """Independent sparse assembly of the annual menu-B problem.
 
-Uses the archived scenario loader for inputs, NOT its constraint builder.
-Comparators change one restriction at a time. Removed bank ceilings are an
-outer relaxation, not a claim that every resulting bank is legally admissible.
-Outputs are conditional optimization results, not observed AEA transactions.
+Uses the existing scenario loader and assembles the constraints separately.
+Each comparator changes one restriction. Relaxed banking ceilings give an
+outer bound. The results describe conditional policies, not observed transactions.
 """
 from pathlib import Path
 import argparse, sys, json, time, hashlib
