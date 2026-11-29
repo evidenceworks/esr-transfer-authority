@@ -18,3 +18,5 @@ Run from the repository root with the dependencies in `requirements.txt`. Use di
 | Terminal and dated country-group screens | `python extensions/outer_screen.py . ../terminal-screen --terminal` and `python extensions/outer_screen.py . ../prefix-screen` |
 
 Quick verifies the stored annual primal and dual certificates at retention 0.30 and 0.41 and the four-holder volume witnesses at precision half-widths 0.025 Mt and zero. These last two witnesses establish feasibility with four holders at the volume minimum; the minimum holder count is undetermined. The independent annual formulation uses the same HiGHS solver family. Alternative optimal allocations may differ; compare objectives, feasibility and accounting constraints.
+
+Core recomputes the exact holder bounds, solves for annual flows at the reported allocations and checks the archived France–Netherlands Farkas multipliers. To repeat the mixed-integer searches and compute the multipliers by phase I, use `python code/run_reproduction.py --exhaustive-holders --output ../exhaustive-results`.

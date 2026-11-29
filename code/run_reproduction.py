@@ -63,6 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--quick-only", action="store_true")
+    parser.add_argument("--exhaustive-holders", action="store_true")
     args = parser.parse_args()
     count = verify(ROOT)
     packages = dict(line.split("==") for line in (ROOT / "requirements.txt").read_text().splitlines() if line.strip())
@@ -78,8 +79,10 @@ def main():
     reports = {}
     for mode in (["quick"] if args.quick_only else ["quick", "core"]):
         target = output / mode
-        subprocess.run([sys.executable, str(ROOT / "code/reproduce.py"), "--mode", mode,
-                        "--output", str(target)], cwd=ROOT, env=env, check=True)
+        command = [sys.executable, str(ROOT / "code/reproduce.py"), "--mode", mode, "--output", str(target)]
+        if args.exhaustive_holders and mode == "core":
+            command.append("--exhaustive-holders")
+        subprocess.run(command, cwd=ROOT, env=env, check=True)
         reports[mode] = json.loads((target / "run_summary.json").read_text())
     selected = "quick" if args.quick_only else "core"
     summary = {"mode": selected, "scientific_files_verified": count,

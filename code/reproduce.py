@@ -139,6 +139,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mode',choices=['quick','core'],default='quick')
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--exhaustive-holders',action='store_true',help='Repeat the global mixed-integer holder searches.')
     a=p.parse_args();output=a.output.resolve()
     if output.exists() and any(output.iterdir()):raise SystemExit('Use a new or empty output directory.')
     output.mkdir(parents=True,exist_ok=True);logs=output/'logs';logs.mkdir()
@@ -148,6 +149,7 @@ def main():
         'baseline': 'National accounts and contract models',
         'capacity': 'Minimum authority and holder count',
         'holder_frontier': 'Four- and five-holder contracts',
+        'certified_frontier': 'Exact holder bounds and annual settlement',
         'six_country_checks': 'Annual settlement and policy checks',
         'adverse': 'Forecast revisions and land debits',
         'resources': 'Resource bounds and sensitivity certificates',
@@ -181,11 +183,12 @@ def main():
         baseline = ('baseline', ['code/reproduce_baseline.py', '--output', output / 'baseline'])
         capacity = ('capacity', ['capacity/code/capacity_study.py', '--output', output / 'capacity', '--task', 'core'])
         frontier = ('holder_frontier', ['capacity/code/volume_budget.py', '--output', output / 'frontier', '--maxima', '5', '4'])
+        jobs = [baseline, frontier, capacity] if a.exhaustive_holders else [baseline, ('certified_frontier', ['capacity/code/certified_frontier.py', '--output', output])]
         if can_run_two():
-            times = run_independent([baseline, frontier, capacity], logs, env, titles, started)
-            stages.extend({'stage': name, 'seconds': times[name]} for name, _ in (baseline, capacity, frontier))
+            times = run_independent(jobs, logs, env, titles, started)
+            stages.extend({'stage': name, 'seconds': times[name]} for name, _ in jobs)
         else:
-            for name, args in (baseline, capacity, frontier):
+            for name, args in jobs:
                 run(name, args)
         run('six_country_checks',['capacity/code/audit_policy.py','--policy',output/'capacity','--output',output/'six_country_checks'])
         run('five_country_checks',['capacity/code/audit_policy.py','--policy',output/'frontier/5','--prefix','budgeted','--output',output/'five_country_checks','--allow-extra-authority'])
@@ -199,7 +202,8 @@ def main():
     # This uses the selected reference policy in Quick and the newly solved policy in Core.
     annual=output/'capacity/six_country_annual.csv.gz' if a.mode=='core' else ROOT/'capacity/reference/six_country/six_country_annual.csv.gz'
     run('relaxed_ETS_bound',['code/relaxed_ets_bound.py','--annual',annual,'--cuts','capacity/reference/account_cuts.csv.gz','--ets','data/ets_2025_1405_actual.xhtml','--output',output/'relaxed_ETS'])
-    run('holder_certificate', ['extensions/exact_certificate.py', ROOT, output/'holder_certificate'])
+    if a.mode != 'core' or a.exhaustive_holders:
+        run('holder_certificate', ['extensions/exact_certificate.py', ROOT, output/'holder_certificate'])
     run('external_resource_bound', ['extensions/external.py', output/'external_resources'])
     run('history_only', ['extensions/history_only_external_bound.py', output/'external_resources/external_inputs_and_bounds.csv'])
     run('sensitivity_certificates',['extensions/certificates.py',ROOT,output/'certified_sensitivities.json'])
@@ -220,12 +224,12 @@ def main():
         four=json.loads((output/'frontier/4/result.json').read_text())
         if not (b['byte_identical']==212):
             raise AssertionError("Reproduction validation failed: b['byte_identical']==212")
-        if not (six['minimum_counterparties']==6 and six['mip_gap']==0):
-            raise AssertionError("Reproduction validation failed: six['minimum_counterparties']==6 and six['mip_gap']==0")
-        if not (abs(five['minimum_volume_Mt']-43.97312950)<1e-7 and five['mip_gap']==0):
-            raise AssertionError("Reproduction validation failed: abs(five['minimum_volume_Mt']-43.97312950)<1e-7 and five['mip_gap']==0")
-        if not (four['status']==2):
-            raise AssertionError("Reproduction validation failed: four['status']==2")
+        if a.exhaustive_holders:
+            if not (six['minimum_counterparties']==6 and six['mip_gap']==0 and abs(five['minimum_volume_Mt']-43.97312950)<1e-7 and five['mip_gap']==0 and four['status']==2):
+                raise ValueError('Mixed-integer frontier verification failed.')
+        else:
+            if not (six['minimum_counterparties']==6 and six['status']==five['status']=='optimal' and abs(six['total_authority_Mt']-q['minimum_volume_lower_Mt'])<1e-7 and abs(five['minimum_volume_Mt']-43.97312950)<1e-7 and four['status']=='infeasible'):
+                raise ValueError('Certified frontier verification failed.')
         claims.update(baseline_outputs_identical=212,holders_at_volume_minimum=6,five_holder_volume_Mt=five['minimum_volume_Mt'],four_holder_model_status='infeasible')
     report={'mode':a.mode,'seconds':time.perf_counter()-started,'frozen_inputs_verified':inputs,'stages':stages,'claims':claims}
     (output/'run_summary.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,12 +1,12 @@
 # Numerical data dictionary
 
-Country identifiers are the source's English EU27 names. `year` or `t` identifies an ESR emission account year, not a transaction date. Continuous model volumes are Mt CO2eq; one AEA is one tonne and 1 Mt equals 1,000,000 AEAs. Fields explicitly labeled as tonnes or allowances, including the whole-unit calculations, retain individual allowances. Source Irish values are kt CO2eq and are divided by 1,000 by the extraction code.
+Country identifiers are the source's English EU27 names. `year` or `t` identifies an ESR emission account year, not a transaction date. Continuous model volumes are Mt CO2eq; one AEA is one tonne and 1 Mt equals 1,000,000 AEAs. Fields explicitly labeled as tonnes or allowances, including the whole-unit calculations, retain individual allowances. The Irish source reports kt CO2eq. The extraction code divides these values by 1,000 to obtain Mt CO2eq.
 
 `A` denotes exact statutory domestic allocation, `E` emissions, `K` eligible domestic ETS cancellation use, `B` closing stock, `I` imports and `O` exports. A negative admissible closing stock represents next-year borrowing. `b` is optimistic terminal balance, `s=max(b,0)` potential surplus, `d=max(-b,0)` deficit, `G` maximum positive prefix import bound, and `g=G-d` the timing gap. `F` is a baseline gross-sale ceiling fixed at the smallest pathwise potential surplus; `U` is additional contingent sale authority. `q` is a fraction, not a percentage; `h` is additional Croatian authority in Mt. See SI S1–S6 for the complete model definitions.
 
 Historical observations, preliminary 2025 estimates and conditional projections remain distinct. `WEM` denotes existing measures. `WAM` denotes additional measures, with the Commission's stated WEM fallback retained in its reference path. Empty national WEM entries represent unavailable annual levels and are never replaced by zero. An interval derived from a rounded 2030 endpoint is separate from a printed annual observation. The joint 52 cases cross two first-window histories with the same 26 continuations; they have no assigned probabilities.
 
-The scenario grid retains the binary64 weights used in the reference calculations. `code/numerics.py` retains those weights and uses a fixed accumulation order for LP dual and Farkas scalar products across processor architectures.
+`code/numerics.py` stores the binary64 scenario weights and fixes the summation order for LP dual and Farkas scalar products across processors.
 
 ## Included CSV input fields
 

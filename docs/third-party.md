@@ -12,7 +12,7 @@ The aggregate ESR CSV series are attributed to the European Environment Agency u
 
 ## National sources
 
-The Irish EPA extract contains twelve factual numerical cells used in this study. `data/IE_source_extraction.json` identifies the original workbook, its checksum, sheet names and rows. Croatian and Polish source tables supply only the reported milestone quantities and source locators required for the sensitivity analyses; interpolated intermediate values are labeled as assumptions. The Swedish annual report supplies the factual identification of two countries with which initial negotiations were reported; the source locator appears in `docs/sources.md`.
+The Irish EPA extract contains twelve numerical observations. `data/IE_source_extraction.json` identifies the original workbook, its checksum, sheet names and rows. Croatian and Polish source tables supply only the reported milestone quantities and source locators required for the sensitivity analyses; interpolated intermediate values are labeled as assumptions. The Swedish Energy Agency reported initial negotiations with Denmark and Greece. The annual report is listed in `docs/sources.md`.
 
 Third-party publications retain their own licenses.
 
