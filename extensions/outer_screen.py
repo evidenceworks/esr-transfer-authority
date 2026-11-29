@@ -1,7 +1,7 @@
 """Independent prefix and holder screen using only source tables, no annual model imports."""
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.append(str(Path(__file__).resolve().parents[1] / "code"))
 from numerics import retention_weights
 from itertools import combinations
 import xml.etree.ElementTree as ET

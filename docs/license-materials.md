@@ -4,4 +4,4 @@ The original analytical data and explanatory documentation accompanying **Compli
 
 When reusing these original materials, attribute the study by its title, identify the repository revision and date, identify any changes and retain the license link.
 
-This notice covers only material for which the research contributors hold the relevant rights. Primary data, laws, source publications, quotations, software dependencies and journal templates retain their respective terms. Their inclusion or citation does not transfer their rights to the contributors. See `third-party.md` and the source records. The original calculation code has the separate MIT license in `LICENSE`.
+This notice covers only material for which the research contributors hold the relevant rights. Primary data, laws, source publications, quotations, software dependencies and journal templates retain their respective terms. Their inclusion or citation does not transfer their rights to the contributors. See `docs/third-party.md` and the source records. The original calculation code has the separate MIT license in `LICENSE`.

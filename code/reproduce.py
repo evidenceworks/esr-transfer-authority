@@ -1,11 +1,11 @@
 """Reproduce national compliance accounts, contracts and resource bounds."""
 from pathlib import Path
-import argparse,csv,hashlib,json,os,subprocess,sys,time
+import argparse,csv,hashlib,json,os,signal,subprocess,sys,time
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 
 def source_check():
-    rows=list(csv.DictReader((ROOT/'input_manifest.csv').open(newline='')))
+    rows=list(csv.DictReader((ROOT/'manifests/input_manifest.csv').open(newline='')))
     for row in rows:
         path=ROOT/row['path']
         if not (hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256']):
@@ -15,6 +15,124 @@ def source_check():
 def elapsed(seconds):
     minutes, seconds = divmod(int(seconds), 60)
     return f'{minutes}:{seconds:02d}'
+
+
+def can_run_two(proc=Path('/proc')):
+    """Check the CPU allowance and free memory visible to this Linux process."""
+    if sys.platform != 'linux':
+        return False
+    try:
+        if len(os.sched_getaffinity(0)) < 2:
+            return False
+        available = next(int(line.split()[1]) * 1024 for line in
+                         (proc / 'meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
+        groups = {}
+        for line in (proc / 'self/cgroup').read_text().splitlines():
+            _, controllers, location = line.split(':', 2)
+            for controller in controllers.split(','):
+                groups[controller] = Path(location)
+        mounted = set()
+        for line in (proc / 'self/mountinfo').read_text().splitlines():
+            mount, system = line.split(' - ', 1)
+            kind, _, options = system.split()[:3]
+            if kind not in {'cgroup', 'cgroup2'}:
+                continue
+            root, mountpoint = map(Path, mount.split()[3:5])
+            controllers = [''] if kind == 'cgroup2' else ['cpu', 'memory']
+            for controller in controllers:
+                if controller not in groups or (controller and controller not in options.split(',')):
+                    continue
+                mounted.add(controller)
+                location = groups[controller]
+                if '..' in location.parts:
+                    return False
+                if location.is_relative_to(root):
+                    folder = mountpoint / location.relative_to(root)
+                elif location == Path('/'):
+                    folder = mountpoint
+                else:
+                    return False
+                if not folder.is_dir():
+                    return False
+                while True:
+                    cpu = folder / 'cpu.max'
+                    if not controller and cpu.exists():
+                        quota, period = cpu.read_text().split()
+                        if quota != 'max' and int(quota) < 2 * int(period):
+                            return False
+                    if controller == 'cpu':
+                        quota = int((folder / 'cpu.cfs_quota_us').read_text())
+                        if quota >= 0 and quota < 2 * int((folder / 'cpu.cfs_period_us').read_text()):
+                            return False
+                    limit = folder / ('memory.max' if not controller else 'memory.limit_in_bytes')
+                    if controller != 'cpu' and limit.exists():
+                        cap = limit.read_text().strip()
+                        if cap != 'max':
+                            usage = folder / ('memory.current' if not controller else 'memory.usage_in_bytes')
+                            available = min(available, int(cap) - int(usage.read_text()))
+                    if folder == mountpoint:
+                        break
+                    folder = folder.parent
+        if any(groups[key] != Path('/') and key not in mounted for key in ('', 'cpu', 'memory') if key in groups):
+            return False
+        return available >= 3 * 1024**3
+    except (OSError, ValueError, StopIteration):
+        return False
+
+
+def run_independent(jobs, logs, env, titles, started):
+    """Overlap at most two independent stages. Each owns its process group."""
+    pending = list(jobs)
+    running = {}
+    durations = {}
+    last_message = time.monotonic()
+
+    interrupted = None
+
+    def request_stop(signum, frame):
+        nonlocal interrupted
+        interrupted = signum
+
+    previous = {sig: signal.signal(sig, request_stop) for sig in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        while pending or running:
+            if interrupted:
+                raise SystemExit(128 + interrupted)
+            for child, (name, before) in list(running.items()):
+                status = child.poll()
+                if status is None:
+                    continue
+                if status:
+                    lines = (logs / (name + '.log')).read_text(errors='replace').splitlines()
+                    raise SystemExit(f'{titles[name]} failed.\n' + '\n'.join(lines[-10:]))
+                durations[name] = time.perf_counter() - before
+                del running[child]
+            while pending and len(running) < 2:
+                name, args = pending.pop(0)
+                before = time.perf_counter()
+                print(f'{elapsed(before - started)}  {titles[name]}', flush=True)
+                with (logs / (name + '.log')).open('w') as stream:
+                    child = subprocess.Popen([sys.executable, *map(str, args)], cwd=ROOT, env=env,
+                                             stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+                running[child] = (name, before)
+                last_message = time.monotonic()
+            if running:
+                if time.monotonic() - last_message >= 60:
+                    active = ' / '.join(titles[name] for name, _ in running.values())
+                    print(f'{elapsed(time.perf_counter() - started)}  {active}', flush=True)
+                    last_message = time.monotonic()
+                time.sleep(0.2)
+    finally:
+        for child in running:
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        for child in running:
+            child.wait()
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+    return durations
 
 
 def main():
@@ -60,9 +178,15 @@ def main():
                 raise SystemExit(f'{title or label} failed.\n{detail}')
         stages.append({'stage': label, 'seconds': time.perf_counter() - before})
     if a.mode=='core':
-        run('baseline',['reproduce_baseline.py','--output',output/'baseline'])
-        run('capacity',['capacity/code/capacity_study.py','--output',output/'capacity','--task','core'])
-        run('holder_frontier',['capacity/code/volume_budget.py','--output',output/'frontier','--maxima','5','4'])
+        baseline = ('baseline', ['code/reproduce_baseline.py', '--output', output / 'baseline'])
+        capacity = ('capacity', ['capacity/code/capacity_study.py', '--output', output / 'capacity', '--task', 'core'])
+        frontier = ('holder_frontier', ['capacity/code/volume_budget.py', '--output', output / 'frontier', '--maxima', '5', '4'])
+        if can_run_two():
+            times = run_independent([baseline, frontier, capacity], logs, env, titles, started)
+            stages.extend({'stage': name, 'seconds': times[name]} for name, _ in (baseline, capacity, frontier))
+        else:
+            for name, args in (baseline, capacity, frontier):
+                run(name, args)
         run('six_country_checks',['capacity/code/audit_policy.py','--policy',output/'capacity','--output',output/'six_country_checks'])
         run('five_country_checks',['capacity/code/audit_policy.py','--policy',output/'frontier/5','--prefix','budgeted','--output',output/'five_country_checks','--allow-extra-authority'])
         run('adverse',['code/adverse_checks.py','--output',output/'adverse'])

@@ -3,8 +3,8 @@ from pathlib import Path, PurePosixPath
 import hashlib
 import re
 
-ROOT = Path(__file__).resolve().parent
-MANIFEST = ROOT / "checksums.sha256"
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "manifests/checksums.sha256"
 
 
 def scientific_paths(root):
@@ -12,10 +12,11 @@ def scientific_paths(root):
                   ".parquet", ".xhtml", ".html", ".xlsx", ".txt"}
     paths = {path.name for path in root.iterdir() if path.is_file()
              and path.suffix.lower() in data_types}
-    for folder in ("code", "capacity", "data", "extensions", "resources"):
+    for folder in ("code", "capacity", "data", "extensions", "resources", "manifests"):
         for path in (root / folder).rglob("*"):
             if (path.is_file() and "__pycache__" not in path.parts
-                    and path.suffix.lower() != ".md" and path.name != "LICENSE"):
+                    and path.suffix.lower() != ".md" and path.name != "LICENSE"
+                    and path != root / "manifests/checksums.sha256"):
                 paths.add(path.relative_to(root).as_posix())
     return paths
 
@@ -23,7 +24,7 @@ def scientific_paths(root):
 def verify(root=ROOT):
     root = root.resolve()
     expected = {}
-    for line in (root / "checksums.sha256").read_text(encoding="utf-8").splitlines():
+    for line in (root / "manifests/checksums.sha256").read_text(encoding="utf-8").splitlines():
         digest, sep, name = line.partition("  ")
         rel = PurePosixPath(name)
         if (not sep or not re.fullmatch(r"[0-9a-f]{64}", digest) or rel.is_absolute()

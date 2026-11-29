@@ -6,11 +6,11 @@ Country identifiers are the source's English EU27 names. `year` or `t` identifie
 
 Historical observations, preliminary 2025 estimates and conditional projections remain distinct. `WEM` denotes existing measures. `WAM` denotes additional measures, with the Commission's stated WEM fallback retained in its reference path. Empty national WEM entries represent unavailable annual levels and are never replaced by zero. An interval derived from a rounded 2030 endpoint is separate from a printed annual observation. The joint 52 cases cross two first-window histories with the same 26 continuations; they have no assigned probabilities.
 
-The scenario grid retains the binary64 weights used in the reference calculations. `numerics.py` retains those weights and uses a fixed accumulation order for LP dual and Farkas scalar products across processor architectures.
+The scenario grid retains the binary64 weights used in the reference calculations. `code/numerics.py` retains those weights and uses a fixed accumulation order for LP dual and Farkas scalar products across processor architectures.
 
 ## Included CSV input fields
 
-Source definitions and table locators appear in `sources.md` and `resources/source_provenance.csv`.
+Source definitions and table locators appear in `docs/sources.md` and `resources/source_provenance.csv`.
 
 - `data/EEA_ESR_2026.csv`: `Year`; `Year 2`; `Year 3`; `Transport`; `Buildings`; `Agriculture`; `Industry and other`; `Waste`; `Effort sharing emissions`; `Projections "with existing measures", EU-27`; `Projections "with additional measures", EU-27`; `Effort sharing targets`.
 - `data/IE_selected_source_cells.csv`: `scenario`; `year`; `value_kt`; `sheet`; `row`.

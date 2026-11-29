@@ -1,7 +1,7 @@
 """National source cells and historical discrepancy trajectories."""
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from numerics import retention_weights
 import xml.etree.ElementTree as ET
 import numpy as np

@@ -1,7 +1,7 @@
 """Recalculate the national accounts and contractual policy experiments offline."""
 from pathlib import Path
 import argparse,csv,hashlib,json,os,subprocess,sys,time
-BASE=Path(__file__).resolve().parent
+BASE=Path(__file__).resolve().parents[1]
 STAGES=['national','aggregate','experiments','alternative','policy_switch','whole_units','check','joint_reviews']
 
 def main():
@@ -15,7 +15,7 @@ def main():
         t=time.perf_counter();subprocess.run([sys.executable,str(BASE/'code'/(name+'.py')),str(out)],check=True,env=env)
         timing.append({'stage':name,'seconds':time.perf_counter()-t})
     comparison=[]
-    with (BASE/'expected_results.csv').open(newline='') as stream:
+    with (BASE/'manifests/expected_results.csv').open(newline='') as stream:
         for row in csv.DictReader(stream):
             path=out/row['path'];digest=hashlib.sha256(path.read_bytes()).hexdigest()
             comparison.append({'path':row['path'],'byte_identical':digest==row['sha256'],'sha256':digest})

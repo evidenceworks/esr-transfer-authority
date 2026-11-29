@@ -1,7 +1,7 @@
 """Allowance data, historical discrepancy paths and dated purchase bounds."""
 from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+sys.path.append(str(Path(__file__).resolve().parents[2] / "code"))
 from numerics import retention_weights
 import xml.etree.ElementTree as ET
 import numpy as np

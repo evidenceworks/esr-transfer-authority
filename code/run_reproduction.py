@@ -13,7 +13,7 @@ import zipfile
 from importlib import metadata
 from verify import verify
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def export_results(archive_path, members):
@@ -78,12 +78,12 @@ def main():
     reports = {}
     for mode in (["quick"] if args.quick_only else ["quick", "core"]):
         target = output / mode
-        subprocess.run([sys.executable, str(ROOT / "reproduce.py"), "--mode", mode,
+        subprocess.run([sys.executable, str(ROOT / "code/reproduce.py"), "--mode", mode,
                         "--output", str(target)], cwd=ROOT, env=env, check=True)
         reports[mode] = json.loads((target / "run_summary.json").read_text())
     selected = "quick" if args.quick_only else "core"
     summary = {"mode": selected, "scientific_files_verified": count,
-               "scientific_manifest_sha256": hashlib.sha256((ROOT / "checksums.sha256").read_bytes()).hexdigest(),
+               "scientific_manifest_sha256": hashlib.sha256((ROOT / "manifests/checksums.sha256").read_bytes()).hexdigest(),
                "software": {"python": sys.version.split()[0], **installed},
                "claims": reports[selected]["claims"]}
     summary["claims"].update(policy_summary(output / selected, summary["claims"]))
@@ -101,7 +101,7 @@ def main():
             members.append((path, path.relative_to(output / selected).as_posix()))
     if selected == "core":
         members.append((output / "quick/run_summary.json", "quick_summary.json"))
-        members.append((ROOT / "results.md", "results.md"))
+        members.append((ROOT / "docs/results.md", "results.md"))
     count_exported = export_results(archive_path, members)
     print(f"Verified {count_exported} files in {archive_path.name}.", flush=True)
 
