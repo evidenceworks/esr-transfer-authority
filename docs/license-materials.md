@@ -1,6 +1,6 @@
 # Original research materials
 
-The original analytical data and explanatory documentation accompanying **Compliance timing and transfer authority under the EU Effort Sharing Regulation** are made available under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/.
+The original analytical data and explanatory documentation accompanying **Planning transfers of annual emission allocations under the EU Effort Sharing Regulation: Timing, volume and distribution of sales authority** are made available under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/.
 
 When reusing these original materials, attribute the study by its title, identify the repository revision and date, identify any changes and retain the license link.
 

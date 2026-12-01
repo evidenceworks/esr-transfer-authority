@@ -16,7 +16,11 @@ Run from the repository root with the dependencies in `requirements.txt`. Use di
 | Precision half-width 0.025 Mt | `python extensions/independent_frontier.py --root . --out ../half-precision --k 5 --precision .025` |
 | Central displayed precision | `python extensions/independent_frontier.py --root . --out ../central-precision --k 5 --precision 0` |
 | Terminal and dated country-group screens | `python extensions/outer_screen.py . ../terminal-screen --terminal` and `python extensions/outer_screen.py . ../prefix-screen` |
+| Joint rounding and Italian WEM paths | `python extensions/precision_and_italy.py --root . --out ../precision-and-italy` |
+| Exact group bounds at retention 0.41 (S6) | `python extensions/group_bounds.py . ../group-bounds` |
 
 Quick verifies the stored annual primal and dual certificates at retention 0.30 and 0.41 and the four-holder volume witnesses at precision half-widths 0.025 Mt and zero. These last two witnesses establish feasibility with four holders at the volume minimum; the minimum holder count is undetermined. The independent annual formulation uses the same HiGHS solver family. Alternative optimal allocations may differ; compare objectives, feasibility and accounting constraints.
 
 Core recomputes the exact holder bounds, solves for annual flows at the reported allocations and checks the archived France–Netherlands Farkas multipliers. To repeat the mixed-integer searches and compute the multipliers by phase I, use `python code/run_reproduction.py --exhaustive-holders --output ../exhaustive-results`.
+
+Compare the volume minima in `../precision-and-italy/results.json` with `extensions/precision_and_italy_reference.json` (tolerance 10⁻⁷ Mt). Other optimal allocations may differ. The exact S6 bounds are in `../group-bounds/exact_two_path_cuts.json`; compare them with `extensions/group_bounds_reference.json`.

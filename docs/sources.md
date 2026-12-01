@@ -9,3 +9,7 @@ The twelve selected factual cells from the Irish Environmental Protection Agency
 The preliminary land-debit table reproduces SWD(2026) 331, Table 13, physical page 78. The 3.704 Mt stress is one percent of the sum of its positive national preliminary debits. It is a hypothetical residual after land-sector flexibilities, not an observed final ESR deduction. Whole-tonne division allocates that residual across the first five accounts.
 
 The Swedish contacts table records the Swedish Energy Agency annual report ER 2026:02, section 6, physical page 23. Initial negotiations were reported with Denmark and Greece. The restricted-counterparty experiment confines Swedish imports to those two countries and leaves other national counterparties unrestricted. Public contacts do not identify quantities supplied.
+
+## Italy
+
+Istituto Superiore per la Protezione e la Ricerca Ambientale (ISPRA, 2026), *Le emissioni di gas serra in Italia: obiettivi di riduzione e scenari emissivi*, Rapporto 429/2026, p. 93 (PDF p. 95), Tables 5.16 and 5.17, row D. [Report](https://www.isprambiente.gov.it/files2026/pubblicazioni/rapporti/rapporto-429_2026-le-emissioni-di-gas-serra-in-italia_obiettivi-di-riduzione-e-scenari-emissivi-1.pdf#page=95). `extensions/italy_ispra.csv` contains the five annual WM (WEM) and five WAM values for 2026-2030. The WAM values match the Commission reference.

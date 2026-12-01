@@ -1,4 +1,4 @@
-# Compliance timing and transfer authority under the EU Effort Sharing Regulation
+# Planning transfers of annual emission allocations under the EU Effort Sharing Regulation: Timing, volume and distribution of sales authority
 
 How much transfer authority do EU member states need when annual compliance requirements and the timing of transfers differ? This repository provides the national accounts, model code and numerical evidence.
 
@@ -13,6 +13,6 @@ python -m pip install -r requirements.txt
 python code/run_reproduction.py --output ../esr-results
 ```
 
-For the shorter checks, add `--quick-only`. To repeat the global mixed-integer searches, add `--exhaustive-holders`. The [additional calculations](docs/calculations.md) reproduce the sensitivity experiments.
+For the shorter checks, add `--quick-only`. To repeat the global mixed-integer searches, add `--exhaustive-holders`. The [additional calculations](docs/calculations.md) reproduce the sensitivity experiments, including joint rounding, the Italian projection paths and the group bounds in S6.
 
 [Data definitions](docs/data-dictionary.md) · [Sources](docs/sources.md) · [Code license](LICENSE) · [Data and documentation license](docs/license-materials.md) · [Third-party attribution](docs/third-party.md)

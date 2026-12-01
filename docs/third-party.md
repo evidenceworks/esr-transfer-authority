@@ -14,6 +14,8 @@ The aggregate ESR CSV series are attributed to the European Environment Agency u
 
 The Irish EPA extract contains twelve numerical observations. `data/IE_source_extraction.json` identifies the original workbook, its checksum, sheet names and rows. Croatian and Polish source tables supply only the reported milestone quantities and source locators required for the sensitivity analyses; interpolated intermediate values are labeled as assumptions. The Swedish Energy Agency reported initial negotiations with Denmark and Greece. The annual report is listed in `docs/sources.md`.
 
+Istituto Superiore per la Protezione e la Ricerca Ambientale (ISPRA, 2026), *Le emissioni di gas serra in Italia: obiettivi di riduzione e scenari emissivi*, Rapporto 429/2026, p. 93 (PDF p. 95), Tables 5.16 and 5.17, row D. [Report](https://www.isprambiente.gov.it/files2026/pubblicazioni/rapporti/rapporto-429_2026-le-emissioni-di-gas-serra-in-italia_obiettivi-di-riduzione-e-scenari-emissivi-1.pdf#page=95). `extensions/italy_ispra.csv` contains the five annual WM (WEM) and five WAM values for 2026-2030. The report retains its original reuse terms.
+
 Third-party publications retain their own licenses.
 
 ## Iceland and Norway

@@ -37,3 +37,7 @@ The annual policy files identify scenario, country and year with balances and el
 Optimization summaries report the objective, feasibility status, solver bound and gap when applicable. An infeasible status refers to the stated model. A Farkas certificate supplies nonnegative inequality multipliers with a negative weighted right-hand side. Whole-unit threshold records include the exact numerator and denominator and the available capacity immediately below the threshold. Rounding in the manuscript and workbook is for display; original precision remains in these numerical records.
 
 Holder counts use the stated numerical tolerance. Several national allocations can attain the same minimum volume and holder count.
+
+## Additional projection and rounding tests
+
+`extensions/italy_ispra.csv` records the account year and Italian WM (WEM) and WAM projections in Mt CO₂eq. The additional calculations generate common interval bounds, compatible centers, authority minima and the exact country-group bounds. See `docs/results.md`.

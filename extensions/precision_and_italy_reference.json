@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "nonempty": 270,
+    "upper_tightened": 116,
+    "center_outside": 45,
+    "croatia_2025_upper": 19.43277,
+    "center_max_adjustment": 0.04838,
+    "center_total_adjustment": 0.848068,
+    "italy_wem": 1231.8,
+    "italy_wam": 1111.0,
+    "italy_difference": 120.8
+  },
+  "cases": [
+    {
+      "case": "joint_recalculated",
+      "paths": 52,
+      "floor_Mt": 376.758292672,
+      "aggregate_bound_Mt": 39.6383402044,
+      "annual_minimum_Mt": 39.6383402044,
+      "best_three_upper_slack_Mt": -0.171676107,
+      "minimum_holders": 4,
+      "minimum_terminal_margin_Mt": 7.7473971088,
+      "new_path_terminal_margin_Mt": null
+    },
+    {
+      "case": "joint_fixed",
+      "paths": 52,
+      "floor_Mt": 374.641594,
+      "aggregate_bound_Mt": 41.7550388764,
+      "annual_minimum_Mt": 41.7550388764,
+      "best_three_upper_slack_Mt": -1.823673867,
+      "minimum_holders": 4,
+      "minimum_terminal_margin_Mt": 7.7473971088,
+      "new_path_terminal_margin_Mt": null
+    },
+    {
+      "case": "compatible_center",
+      "paths": 52,
+      "floor_Mt": 376.758292672,
+      "aggregate_bound_Mt": 39.6383402044,
+      "annual_minimum_Mt": 39.6383402044,
+      "best_three_upper_slack_Mt": -0.171676107,
+      "minimum_holders": 4,
+      "minimum_terminal_margin_Mt": 7.7473971088,
+      "new_path_terminal_margin_Mt": null
+    },
+    {
+      "case": "italy_53",
+      "paths": 53,
+      "floor_Mt": 374.641594,
+      "aggregate_bound_Mt": 93.91686045,
+      "annual_minimum_Mt": 97.72629145,
+      "best_three_upper_slack_Mt": null,
+      "minimum_holders": null,
+      "minimum_terminal_margin_Mt": 3.438569,
+      "new_path_terminal_margin_Mt": 36.405196,
+      "original_five_worst_slack_Mt": -54.82592745,
+      "original_six_worst_slack_Mt": -51.696681
+    },
+    {
+      "case": "italy_54",
+      "paths": 54,
+      "floor_Mt": 374.641594,
+      "aggregate_bound_Mt": 96.16686045,
+      "annual_minimum_Mt": 100.55621145,
+      "best_three_upper_slack_Mt": null,
+      "minimum_holders": null,
+      "minimum_terminal_margin_Mt": 3.438569,
+      "new_path_terminal_margin_Mt": 29.905196,
+      "original_five_worst_slack_Mt": -58.22592745,
+      "original_six_worst_slack_Mt": -55.096681
+    }
+  ]
+}
